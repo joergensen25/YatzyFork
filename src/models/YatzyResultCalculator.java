@@ -120,7 +120,7 @@ public class YatzyResultCalculator {
 
     public int yatzyScore() {
         int[] counts = countEyes();
-        for (int i = 1; i < 6; i++) {
+        for (int i = 1; i < 6; i++) { // I stopper lige en gang for tidligt, I får ikke tjekket for 6'ere
             if (counts[i] == 5) {
                 return 50;
             }
