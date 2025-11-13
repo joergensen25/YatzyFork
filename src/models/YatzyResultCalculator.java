@@ -6,9 +6,11 @@ package models;
 public class YatzyResultCalculator {
 
     private final Die[] dice; // Array af terninger
+    private int[] eyesCounts; // Hvis I gemmer resultatet af countEyes() her, kan I undgå at skulle tælle øjnene flere gange.
 
     public YatzyResultCalculator(Die[] dice) {
         this.dice = dice; // Constructor
+        this.eyesCounts = countEyes(); // Tæller øjnene én gang ved oprettelse af objektet
     }
 
     private int[] countEyes() { // Hjælpemetode, der tæller hvor mange gange hvert øje (1-6) forekommer
@@ -20,12 +22,13 @@ public class YatzyResultCalculator {
     }
 
     public int upperSectionScore(int eyes) { // Metode beregner scoreren for én af de øverste sektioner.
-        int sum = 0;
-        for (Die die : dice) { // For hver terning (die) i arrayet (dice)
-            if (die.getEyes() == eyes)
-                sum += eyes; // Hvis værdien på terningen matcher den valgte pointværdi, læg værdien til summen.
-        }
-        return sum;
+        return eyesCounts[eyes] * eyes; // Brug det forudberegnede array til at finde antallet af terninger med det ønskede antal øjne, og gang med antallet af øjne.
+//        int sum = 0;
+//        for (Die die : dice) { // For hver terning (die) i arrayet (dice)
+//            if (die.getEyes() == eyes)
+//                sum += eyes; // Hvis værdien på terningen matcher den valgte pointværdi, læg værdien til summen.
+//        }
+//        return sum;
     }
 
     public int onePairScore() {
@@ -120,7 +123,7 @@ public class YatzyResultCalculator {
 
     public int yatzyScore() {
         int[] counts = countEyes();
-        for (int i = 1; i < 6; i++) {
+        for (int i = 1; i < 6; i++) { // I stopper lige en gang for tidligt, I får ikke tjekket for 6'ere
             if (counts[i] == 5) {
                 return 50;
             }
